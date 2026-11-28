@@ -737,7 +737,7 @@ class PrintDocumentsTest extends TestCase
             'lot'        => 12,
             'address_id' => $address->id,
             'sqm'        => 120,
-            'type'       => 'house',
+            'type'       => 'rowhouse',
         ]);
 
         $this->head = $this->resident([
@@ -793,7 +793,7 @@ class PrintDocumentsTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 200,
-            'type'       => 'house',
+            'type'       => 'rowhouse',
         ]);
 
         $this->respondent = $this->resident([

@@ -247,7 +247,7 @@ class HouseholdLinkVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         $household = Household::create(['property_id' => $unit->id, 'type' => 'owner']);

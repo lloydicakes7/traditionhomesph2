@@ -198,7 +198,7 @@ class ProfileVerificationTest extends TestCase
             ->set('property.block', '7')
             ->set('property.lot', '12')
             ->set('property.sqm', '100')
-            ->set('property.type', 'house')
+            ->set('property.type', 'rowhouse')
             ->call('next')
             ->assertHasErrors(['form.birth_date'])
             ->assertSet('step', 1)
@@ -215,7 +215,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         Livewire::actingAs($user, 'homeowner')
@@ -235,7 +235,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         $household = Household::create(['property_id' => $property->id, 'type' => 'owner']);
@@ -278,7 +278,7 @@ class ProfileVerificationTest extends TestCase
             ->set('property.block', '7')
             ->set('property.lot', '12')
             ->set('property.sqm', '120.50')
-            ->set('property.type', 'house')
+            ->set('property.type', 'rowhouse')
             ->set('household.type', 'owner')
             ->set('household.relationship', 'father')
             ->set('idFile', UploadedFile::fake()->image('id.jpg'))
@@ -297,7 +297,7 @@ class ProfileVerificationTest extends TestCase
         $this->assertSame(1, Household::count());
         $this->assertSame($address->id, (int) $unit->address_id);
         $this->assertSame('120.50', $unit->sqm);
-        $this->assertSame('house', $unit->type);
+        $this->assertSame('rowhouse', $unit->type);
         $this->assertSame(1, Household::first()->memberRecords()->where('is_head', true)->count());
         $this->assertSame('father', Household::first()->headMember->relationship);
     }
@@ -313,7 +313,7 @@ class ProfileVerificationTest extends TestCase
             ->set('form.citizenship', 'Filipino')
             ->set('property.block', '7')
             ->set('property.lot', '12')
-            ->set('property.type', 'house')
+            ->set('property.type', 'rowhouse')
             ->set('idFile', UploadedFile::fake()->image('id.jpg'))
             ->call('submit')
             ->assertHasNoErrors();
@@ -321,7 +321,7 @@ class ProfileVerificationTest extends TestCase
         $unit = Property::query()->atUnit(7, 12)->firstOrFail();
 
         $this->assertNull($unit->sqm);
-        $this->assertSame('house', $unit->type);
+        $this->assertSame('rowhouse', $unit->type);
     }
 
     public function test_a_unit_without_a_household_makes_the_resident_its_head(): void
@@ -334,7 +334,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         Livewire::actingAs($user, 'homeowner')
@@ -366,7 +366,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 1,
             'address_id' => $address->id,
             'sqm'        => 80,
-            'type'       => 'house',
+            'type'       => 'rowhouse',
         ]);
 
         $household = Household::create(['property_id' => $old->id, 'type' => 'owner']);
@@ -379,7 +379,7 @@ class ProfileVerificationTest extends TestCase
             ->set('property.block', '9')
             ->set('property.lot', '3')
             ->set('property.sqm', '90')
-            ->set('property.type', 'house')
+            ->set('property.type', 'rowhouse')
             ->set('household.relationship', 'father')
             ->set('idFile', UploadedFile::fake()->image('id.jpg'))
             ->call('submit')
@@ -403,7 +403,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 1,
             'address_id' => $address->id,
             'sqm'        => 80,
-            'type'       => 'house',
+            'type'       => 'rowhouse',
         ]);
 
         $household = Household::create(['property_id' => $old->id, 'type' => 'owner']);
@@ -414,7 +414,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'house',
+            'type'       => 'rowhouse',
         ]);
 
         $other = Household::create(['property_id' => $unit->id, 'type' => 'owner']);
@@ -448,7 +448,7 @@ class ProfileVerificationTest extends TestCase
             ->set('property.block', '9')
             ->set('property.lot', '3')
             ->set('property.sqm', '90')
-            ->set('property.type', 'house')
+            ->set('property.type', 'rowhouse')
             ->call('submit')
             ->assertHasErrors(['property.block'])
             ->assertSet('step', 2)
@@ -465,7 +465,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         $household = Household::create(['property_id' => $unit->id, 'type' => 'owner']);
@@ -493,7 +493,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         $household = Household::create(['property_id' => $unit->id, 'type' => 'owner']);
@@ -528,7 +528,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         $household = Household::create(['property_id' => $unit->id, 'type' => 'owner']);
@@ -551,7 +551,7 @@ class ProfileVerificationTest extends TestCase
             'lot'        => 3,
             'address_id' => $address->id,
             'sqm'        => 90,
-            'type'       => 'townhouse',
+            'type'       => 'duplex',
         ]);
 
         $household = Household::create(['property_id' => $unit->id, 'type' => 'owner']);
@@ -610,7 +610,7 @@ class ProfileVerificationTest extends TestCase
             ->set('property.block', '7')
             ->set('property.lot', '12')
             ->set('property.sqm', '120')
-            ->set('property.type', 'house')
+            ->set('property.type', 'rowhouse')
             ->call('submit')
             ->assertHasErrors(['idFile']);
 

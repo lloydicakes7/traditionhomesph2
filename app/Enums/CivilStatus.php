@@ -6,27 +6,30 @@ namespace App\Enums;
  * @method static CivilStatus SINGLE()
  * @method static CivilStatus MARRIED()
  * @method static CivilStatus DIVORCED()
+ * @method static CivilStatus SEPARATED()
  * @method static CivilStatus WIDOWED()
  */
 class CivilStatus extends Enum
 {
-    const SINGLE   = 'single';
-    const MARRIED  = 'married';
-    const DIVORCED = 'divorced';
-    const WIDOWED  = 'widowed';
+    const SINGLE    = 'single';
+    const MARRIED   = 'married';
+    const DIVORCED  = 'divorced';
+    const SEPARATED = 'separated';
+    const WIDOWED   = 'widowed';
 
     /**
-     * Map of value → human-readable label.
+     * Map of value to human-readable label.
      *
      * @return array<string, string>
      */
     public static function labels(): array
     {
         return [
-            self::SINGLE   => 'Single',
-            self::MARRIED  => 'Married',
-            self::DIVORCED => 'Divorced',
-            self::WIDOWED  => 'Widowed',
+            self::SINGLE    => 'Single',
+            self::MARRIED   => 'Married',
+            self::DIVORCED  => 'Divorced',
+            self::SEPARATED => 'Separated',
+            self::WIDOWED   => 'Widowed',
         ];
     }
 
@@ -55,10 +58,11 @@ class CivilStatus extends Enum
     public function badgeTheme(): string
     {
         return [
-            self::SINGLE   => 'info',
-            self::MARRIED  => 'primary',
-            self::DIVORCED => 'warning',
-            self::WIDOWED  => 'secondary',
+            self::SINGLE    => 'info',
+            self::MARRIED   => 'primary',
+            self::DIVORCED  => 'warning',
+            self::SEPARATED => 'warning',
+            self::WIDOWED   => 'secondary',
         ][$this->value] ?? 'secondary';
     }
 }

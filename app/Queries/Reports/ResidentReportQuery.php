@@ -43,8 +43,8 @@ use Illuminate\Support\Collection;
  * household member is never counted as the owner of the unit.
  *
  * It also keeps the report whole where an association has not profiled every
- * unit yet: houses, townhouses and condos on file with no household recorded
- * still have to appear in its own report.
+ * unit yet: row houses, duplexes and quadruplexes on file with no household
+ * recorded still have to appear in its own report.
  */
 class ResidentReportQuery
 {

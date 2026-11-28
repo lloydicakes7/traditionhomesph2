@@ -118,7 +118,7 @@ class AutomatedDuesTest extends TestCase
             'block'      => 1,
             'lot'        => 2,
             'sqm'        => $sqm,
-            'type'       => PropertyType::HOUSE,
+            'type'       => PropertyType::ROWNHOUSE,
             'address_id' => $address->id,
         ]);
 

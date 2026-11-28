@@ -372,7 +372,7 @@ class MonthlyDuesActionsTest extends TestCase
             'block'      => random_int(1, 90),
             'lot'        => random_int(1, 90),
             'sqm'        => $sqm,
-            'type'       => PropertyType::HOUSE,
+            'type'       => PropertyType::ROWNHOUSE,
             'address_id' => $address->id,
         ]);
 

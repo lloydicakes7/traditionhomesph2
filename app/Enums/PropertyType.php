@@ -3,53 +3,44 @@
 namespace App\Enums;
 
 /**
- * The unit a property is — the "Household Unit" list the RBI form's Part 2
- * ticks, and the type the Properties page and collections rates read.
+ * The house type of a property. The subdivision only builds row house, duplex
+ * and quadruplex units.
  *
- * @method static PropertyType HOUSE()
- * @method static PropertyType TOWNHOUSE()
- * @method static PropertyType CONDO()
+ * @method static PropertyType ROWHOUSE()
  * @method static PropertyType DUPLEX()
- * @method static PropertyType MOBILE_HOME()
+ * @method static PropertyType QUADRUPLEX()
  */
 class PropertyType extends Enum
 {
-    const HOUSE       = 'house';
-    const TOWNHOUSE   = 'townhouse';
-    const CONDO       = 'condo';
-    const DUPLEX      = 'duplex';
-    const MOBILE_HOME = 'mobile_home';
+    const ROWHOUSE   = 'rowhouse';
+    const DUPLEX     = 'duplex';
+    const QUADRUPLEX = 'quadruplex';
 
     /**
-     * Map of value → human-readable label, in the order the paper form lists
-     * them.
+     * Map of value to human-readable label, in the order the office lists them.
      *
      * @return array<string, string>
      */
     public static function labels(): array
     {
         return [
-            self::HOUSE       => 'Single-family house',
-            self::TOWNHOUSE   => 'Townhouse',
-            self::CONDO       => 'Condominium',
-            self::DUPLEX      => 'Duplex',
-            self::MOBILE_HOME => 'Mobile home',
+            self::ROWHOUSE   => 'Rowhouse',
+            self::DUPLEX     => 'Duplex',
+            self::QUADRUPLEX => 'Quadruplex',
         ];
     }
 
     /**
-     * Map of value → short abbreviation.
+     * Map of value to short abbreviation.
      *
      * @return array<string, string>
      */
     public static function shortLabels(): array
     {
         return [
-            self::HOUSE       => 'H',
-            self::TOWNHOUSE   => 'TH',
-            self::CONDO       => 'Condo',
-            self::DUPLEX      => 'D',
-            self::MOBILE_HOME => 'MH',
+            self::ROWHOUSE   => 'RH',
+            self::DUPLEX     => 'D',
+            self::QUADRUPLEX => 'QP',
         ];
     }
 
@@ -67,19 +58,5 @@ class PropertyType extends Enum
     public function shortLabel(): string
     {
         return self::shortLabels()[$this->value] ?? $this->value;
-    }
-
-    /**
-     * AdminLTE badge theme class for this type.
-     */
-    public function badgeTheme(): string
-    {
-        return [
-            self::HOUSE       => 'primary',
-            self::TOWNHOUSE   => 'info',
-            self::CONDO       => 'success',
-            self::DUPLEX      => 'secondary',
-            self::MOBILE_HOME => 'warning',
-        ][$this->value] ?? 'secondary';
     }
 }

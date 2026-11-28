@@ -337,7 +337,7 @@ class CsvImportRulesTest extends TestCase
             'lot'     => '12',
             'address' => 'Primary',
             'sqm'     => '100',
-            'type'    => 'house',
+            'type'    => 'rowhouse',
         ], $values));
     }
 

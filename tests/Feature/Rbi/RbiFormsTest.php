@@ -63,7 +63,7 @@ class RbiFormsTest extends TestCase
             'lot' => 12,
             'address_id' => $address->id,
             'sqm' => 120,
-            'type' => 'house',
+            'type' => 'rowhouse',
         ]);
 
         $otherUnit = Property::create([
@@ -71,7 +71,7 @@ class RbiFormsTest extends TestCase
             'lot' => 3,
             'address_id' => $address->id,
             'sqm' => 90,
-            'type' => 'townhouse',
+            'type' => 'duplex',
         ]);
 
         $this->head = $this->resident([

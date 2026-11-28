@@ -48,7 +48,7 @@ class PortalHouseholdDetailsTest extends TestCase
         ]);
 
         $property = Property::create([
-            'block' => 4, 'lot' => 12, 'address_id' => $address->id, 'sqm' => 120, 'type' => 'house',
+            'block' => 4, 'lot' => 12, 'address_id' => $address->id, 'sqm' => 120, 'type' => 'rowhouse',
         ]);
 
         $head = Resident::create([
@@ -242,7 +242,7 @@ class PortalHouseholdDetailsTest extends TestCase
         ]);
 
         return Property::create([
-            'block' => $block, 'lot' => $lot, 'address_id' => $address->id, 'sqm' => 100, 'type' => 'house',
+            'block' => $block, 'lot' => $lot, 'address_id' => $address->id, 'sqm' => 100, 'type' => 'rowhouse',
         ]);
     }
 

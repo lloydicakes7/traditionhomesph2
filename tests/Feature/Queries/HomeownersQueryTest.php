@@ -148,7 +148,7 @@ class HomeownersQueryTest extends TestCase
     public function test_the_property_list_filters_by_type_and_occupancy(): void
     {
         $address = $this->address();
-        $occupied = $this->property($address, 1, 1, 'house');
+        $occupied = $this->property($address, 1, 1, 'rowhouse');
         $this->property($address, 2, 2, 'lot');
 
         $this->household($this->resident('Santos', 'Ana'), $occupied);
@@ -284,7 +284,7 @@ class HomeownersQueryTest extends TestCase
         ]);
     }
 
-    private function property(Address $address, int $block, int $lot, string $type = 'house'): Property
+    private function property(Address $address, int $block, int $lot, string $type = 'rowhouse'): Property
     {
         return Property::create([
             'block'      => $block,

@@ -499,7 +499,7 @@ class CollectionsQueryTest extends TestCase
             'block'      => 1,
             'lot'        => 2,
             'sqm'        => 100,
-            'type'       => PropertyType::HOUSE,
+            'type'       => PropertyType::ROWNHOUSE,
             'address_id' => $address->id,
         ]);
 

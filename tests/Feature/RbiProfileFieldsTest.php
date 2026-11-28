@@ -47,7 +47,7 @@ class RbiProfileFieldsTest extends TestCase
             'lot' => 5,
             'address_id' => $address->id,
             'sqm' => 100,
-            'type' => 'house',
+            'type' => 'rowhouse',
         ]);
     }
 
