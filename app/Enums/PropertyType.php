@@ -53,6 +53,18 @@ class PropertyType extends Enum
     }
 
     /**
+     * AdminLTE badge theme class for this type.
+     */
+    public function badgeTheme(): string
+    {
+        return [
+            self::ROWHOUSE   => 'primary',
+            self::DUPLEX     => 'info',
+            self::QUADRUPLEX => 'success',
+        ][$this->value] ?? 'secondary';
+    }
+
+    /**
      * Short abbreviation for this instance.
      */
     public function shortLabel(): string
