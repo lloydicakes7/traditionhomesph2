@@ -15,11 +15,11 @@
     </x-adminlte-card>
 
     <div class="row">
-        <div class="col-12 col-sm-6">
+        <div class="col-6">
             <x-adminlte-small-box theme="primary" icon="fas fa-fw fa-circle-plus"
                 text="Funding Entries Shown" title="{{ $entries->total() }}" />
         </div>
-        <div class="col-12 col-sm-6">
+        <div class="col-6">
             <x-adminlte-small-box theme="success" icon="fas fa-fw fa-coins"
                 text="Total Added" title="{{ \App\Utility\MoneyHelper::format($totals['amount']) }}" />
         </div>

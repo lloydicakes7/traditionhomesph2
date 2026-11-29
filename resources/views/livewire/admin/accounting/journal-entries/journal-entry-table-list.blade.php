@@ -25,11 +25,11 @@
     {{-- THE BOOKS AT A GLANCE                                                --}}
     {{-- =================================================================== --}}
     <div class="row">
-        <div class="col-12 col-sm-6">
+        <div class="col-6">
             <x-adminlte-small-box theme="primary" icon="fas fa-fw fa-book"
                 text="Entries Shown" title="{{ $entries->total() }}" />
         </div>
-        <div class="col-12 col-sm-6">
+        <div class="col-6">
             <x-adminlte-small-box theme="info" icon="fas fa-fw fa-coins"
                 text="Total Amount" title="{{ \App\Utility\MoneyHelper::format($postedTotals['amount']) }}" />
         </div>

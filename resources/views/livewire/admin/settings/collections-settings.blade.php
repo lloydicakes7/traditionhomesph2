@@ -177,7 +177,7 @@
                     The ways homeowners can pay, shown on invoices and in the portal.
                 </p>
 
-                <div class="table-responsive border rounded mb-3">
+                <div class="table-responsive border rounded mb-3 d-none d-lg-block">
                     <table class="table table-hover mb-0">
                         <thead class="bg-light">
                             <tr>
@@ -239,6 +239,61 @@
                             @endforelse
                         </tbody>
                     </table>
+                </div>
+
+                <div class="d-block d-lg-none mb-3">
+                    @forelse ($paymentMethods as $method)
+                        <div class="card mb-2 shadow-sm" wire:key="payment-method-card-{{ $method->id }}">
+                            <div class="card-header bg-white px-3 py-2">
+                                <div class="d-flex justify-content-between align-items-start" style="gap:0.5rem;">
+                                    <div style="min-width:0;">
+                                        <div class="font-weight-bold text-truncate">{{ $method->name }}</div>
+                                        <div class="small text-muted">
+                                            {{ $method->details ?: 'No instructions added' }}
+                                        </div>
+                                    </div>
+                                    <span class="badge badge-{{ $method->is_active ? 'success' : 'secondary' }}">
+                                        {{ $method->is_active ? 'On' : 'Off' }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body px-3 py-2 small">
+                                @if ($method->qr_url)
+                                    <a href="{{ $method->qr_url }}" target="_blank" rel="noopener">
+                                        <span class="badge badge-success">QR</span>
+                                    </a>
+                                @else
+                                    <span class="text-muted">No QR added</span>
+                                @endif
+                            </div>
+                            @can('update', \App\Models\Setting::class)
+                                <div class="card-footer bg-light py-2 text-right">
+                                    <div class="btn-group" role="group">
+                                        <x-adminlte-button label=""
+                                            theme="{{ $method->is_active ? 'success' : 'secondary' }}"
+                                            icon="fas fa-fw fa-toggle-{{ $method->is_active ? 'on' : 'off' }}"
+                                            wire:click="toggleActive({{ $method->id }})"
+                                            wire:loading.attr="disabled" class="btn-xs"
+                                            title="{{ $method->is_active ? 'Turn off' : 'Turn on' }}" />
+                                        <x-adminlte-button label="" theme="primary" icon="fas fa-fw fa-edit"
+                                            data-toggle="modal" data-target="#paymentMethodFormModal"
+                                            data-id="{{ $method->id }}"
+                                            wire:loading.attr="disabled" class="btn-xs" title="Edit" />
+                                        <x-adminlte-button label="" theme="danger" icon="fas fa-fw fa-trash"
+                                            data-toggle="modal" data-target="#paymentMethodDeleteModal"
+                                            data-id="{{ $method->id }}"
+                                            wire:loading.attr="disabled" class="btn-xs" title="Delete" />
+                                    </div>
+                                </div>
+                            @endcan
+                        </div>
+                    @empty
+                        <div class="card">
+                            <div class="card-body text-center text-muted py-4">
+                                No payment methods yet. Add the ways residents pay, such as cash, GCash, or a bank transfer.
+                            </div>
+                        </div>
+                    @endforelse
                 </div>
 
                 @can('update', \App\Models\Setting::class)
