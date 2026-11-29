@@ -25,7 +25,7 @@
                     </x-slot>
                     <x-slot name="bottomSlot">
                         <span class="text-muted small">
-                            The homeowner may claim the document at the HOA office from this moment.
+                            The homeowner may claim from this moment onwards.
                         </span>
                     </x-slot>
                 </x-adminlte-input>

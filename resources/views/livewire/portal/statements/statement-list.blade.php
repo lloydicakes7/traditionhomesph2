@@ -25,22 +25,22 @@
             {{-- DESKTOP TABLE: one group of charges per card                --}}
             {{-- =========================================================== --}}
             <div class="card d-none d-lg-block mb-3">
-                <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                    <span class="font-weight-bold">{{ $group['label'] }}</span>
-                    <span class="font-weight-bold">{{ $group['total_display'] }}</span>
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="font-weight-bold">{{ $group['label'] }}</span>
+                        <span class="font-weight-bold">{{ $group['total_display'] }}</span>
+                    </div>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover mb-0" style="table-layout:fixed; width:100%;">
                             <thead>
                                 <tr>
-                                    <th style="width:15%;">Bill</th>
-                                    <th style="width:15%;">Type</th>
-                                    <th style="width:15%;">Due Date</th>
-                                    <th class="text-right" style="width:10%;">Amount</th>
-                                    <th class="text-right" style="width:10%;">Paid</th>
-                                    <th class="text-right" style="width:10%;">Balance</th>
-                                    <th class="text-center" style="width:20%;">Status</th>
+                                    <th style="width:26%;">Bill</th>
+                                    <th style="width:18%;">Due Date</th>
+                                    <th class="text-right" style="width:16%;">Amount</th>
+                                    <th class="text-right" style="width:16%;">Balance</th>
+                                    <th class="text-center" style="width:24%;">Status</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -48,14 +48,18 @@
                                     <tr wire:key="statement-bill-{{ $bill->id }}">
                                         <td class="align-middle text-truncate" style="max-width:0;">
                                             <div class="font-weight-medium text-truncate">{{ $bill->reference }}</div>
-                                            @if ($bill->billing_period)
-                                                <div class="text-muted small text-truncate">{{ $bill->billing_period_display }}</div>
-                                            @endif
+                                            <div class="text-muted small text-truncate">
+                                                {{ $bill->type_label }}
+                                                @if ($bill->billing_period)
+                                                    &middot; {{ $bill->billing_period_display }}
+                                                @endif
+                                            </div>
                                         </td>
-                                        <td class="align-middle">{{ $bill->type_label }}</td>
                                         <td class="align-middle">{{ $bill->due_date ? $bill->due_date->format('M j, Y') : 'Not set' }}</td>
-                                        <td class="align-middle text-right">{{ $bill->total_display }}</td>
-                                        <td class="align-middle text-right">{{ $bill->paid_display }}</td>
+                                        <td class="align-middle text-right">
+                                            <div>{{ $bill->total_display }}</div>
+                                            <div class="text-muted small">Paid {{ $bill->paid_display }}</div>
+                                        </td>
                                         <td class="align-middle text-right font-weight-medium">{{ $bill->balance_display }}</td>
                                         <td class="align-middle text-center">
                                             <span class="badge badge-{{ $bill->status_badge }}">{{ $bill->status_label }}</span>

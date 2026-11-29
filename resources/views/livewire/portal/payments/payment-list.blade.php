@@ -23,19 +23,19 @@
                 <table class="table table-hover mb-0" style="table-layout:fixed; width:100%;">
                     <thead>
                         <tr>
-                            <th style="width:16%;">Date</th>
-                            <th style="width:18%;">Bill</th>
-                            <th class="text-right" style="width:13%;">Amount</th>
-                            <th style="width:20%;">Method</th>
-                            <th style="width:17%;">Reference</th>
-                            <th class="text-center" style="width:16%;">Status</th>
+                            <th style="width:22%;">Date &amp; OR No.</th>
+                            <th style="width:26%;">Bill</th>
+                            <th class="text-right" style="width:16%;">Amount</th>
+                            <th style="width:16%;">Method</th>
+                            <th class="text-center" style="width:20%;">Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($payments as $payment)
                             <tr wire:key="my-payment-{{ $payment->id }}">
                                 <td class="align-middle text-truncate" style="max-width:0;">
-                                    {{ $payment->paid_at_display }}
+                                    <div class="text-truncate">{{ $payment->paid_at_display }}</div>
+                                    <div class="text-muted small text-truncate">{{ $payment->reference_no ?: 'Not recorded' }}</div>
                                 </td>
                                 <td class="align-middle text-truncate" style="max-width:0;">
                                     <div class="font-weight-medium text-truncate">{{ $payment->bill_reference }}</div>
@@ -43,9 +43,6 @@
                                 </td>
                                 <td class="align-middle text-right font-weight-medium">{{ $payment->amount_display }}</td>
                                 <td class="align-middle">{{ $payment->method_label }}</td>
-                                <td class="align-middle text-truncate" style="max-width:0;">
-                                    {{ $payment->reference_no ?: 'Not recorded' }}
-                                </td>
                                 <td class="align-middle text-center">
                                     <span class="badge badge-{{ $payment->status_badge }}"
                                         title="{{ $payment->status_enum?->description() }}">
@@ -55,7 +52,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center text-muted py-4">
+                                <td colspan="5" class="text-center text-muted py-4">
                                     <i class="fas fa-fw fa-receipt fa-2x mb-2"></i>
                                     <p class="mb-0">No payments have been recorded for your account yet.</p>
                                 </td>

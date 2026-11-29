@@ -51,8 +51,8 @@
 
         @isset($actions)
             <div class="mt-auto">
-                <div class="mt-3 pt-3 border-top">
-                    <div class="d-flex flex-wrap justify-content-end align-items-center" style="gap:0.5rem;">
+                <div class="mt-3 pt-3 border-top text-right">
+                    <div class="btn-group" role="group" aria-label="Actions">
                         {{ $actions }}
                     </div>
                 </div>

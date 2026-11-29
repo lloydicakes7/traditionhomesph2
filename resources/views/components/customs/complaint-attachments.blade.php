@@ -9,12 +9,9 @@
         <input type="file" class="custom-file-input" id="{{ $inputId }}"
             wire:model="attachments" multiple
             accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv">
-        <label class="custom-file-label" for="{{ $inputId }}">Choose images or files...</label>
+        <label class="custom-file-label" for="{{ $inputId }}">Choose images and files. Up to 5 attachments...
+        </label>
     </div>
-    <small class="text-muted">
-        JPG, JPEG, PNG, WEBP, PDF, Word, Excel, text or CSV. Up to 5 attachments;
-        images up to 5 MB, documents up to 10 MB.
-    </small>
 
     <div wire:loading wire:target="attachments" class="mt-1">
         <small class="text-info"><i class="fas fa-spinner fa-spin"></i> Uploading attachments...</small>
