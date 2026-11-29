@@ -64,7 +64,7 @@ class HouseholdLinkVerificationTest extends TestCase
         $member = HouseholdMember::where('resident_id', $user->resident_id)->firstOrFail();
 
         $this->assertFalse($member->is_head);
-        $this->assertSame('son', $member->relationship);
+        $this->assertSame('SON', $member->relationship);
         $this->assertSame('approved', HouseholdLinkRequest::firstOrFail()->status->value);
 
         Notification::assertSentTo($officer, HouseholdLinkDecided::class);

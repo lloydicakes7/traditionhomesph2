@@ -79,12 +79,14 @@ class HouseholdMember extends Model
             return 'Not stated';
         }
 
-        return HouseholdRelationship::tryFrom($relationship)?->label() ?? $relationship;
+        $key = strtolower(str_replace([' ', '-'], '_', $relationship));
+
+        return HouseholdRelationship::tryFrom($key)?->label() ?? $relationship;
     }
 
     /**
      * The value to store for a submitted relationship: a listed relationship's
-     * value when the text names one, otherwise the text itself.
+     * value when the text names one, otherwise the text itself, always uppercase.
      */
     public static function valueFrom(?string $relationship): ?string
     {
@@ -96,17 +98,15 @@ class HouseholdMember extends Model
 
         $key = strtolower(str_replace([' ', '-'], '_', $relationship));
 
-        if (in_array($key, HouseholdRelationship::values(), true)) {
-            return $key;
-        }
+        return TextHelper::upper(in_array($key, HouseholdRelationship::values(), true) ? $key : $relationship);
+    }
 
-        foreach (HouseholdRelationship::labels() as $value => $label) {
-            if (strcasecmp($label, $relationship) === 0) {
-                return $value;
-            }
-        }
-
-        return TextHelper::upper($relationship);
+    /**
+     * Keep every relationship written to the table in uppercase.
+     */
+    public function setRelationshipAttribute($value): void
+    {
+        $this->attributes['relationship'] = self::valueFrom($value);
     }
 
     // ===== Placements =====

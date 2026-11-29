@@ -299,7 +299,7 @@ class ProfileVerificationTest extends TestCase
         $this->assertSame('120.50', $unit->sqm);
         $this->assertSame('rowhouse', $unit->type);
         $this->assertSame(1, Household::first()->memberRecords()->where('is_head', true)->count());
-        $this->assertSame('father', Household::first()->headMember->relationship);
+        $this->assertSame('FATHER', Household::first()->headMember->relationship);
     }
 
     public function test_a_named_unit_that_is_not_on_file_is_recorded_without_a_floor_area(): void
@@ -351,7 +351,7 @@ class ProfileVerificationTest extends TestCase
         $household = Household::firstOrFail();
 
         $this->assertSame((int) $user->resident_id, (int) $household->head_resident->id);
-        $this->assertSame('mother', $household->headMember->relationship);
+        $this->assertSame('MOTHER', $household->headMember->relationship);
     }
 
     public function test_a_household_headed_by_the_resident_moves_to_the_unit_they_name(): void
@@ -514,7 +514,7 @@ class ProfileVerificationTest extends TestCase
         $member = $household->memberRecords()->where('resident_id', $user->resident_id)->firstOrFail();
 
         $this->assertFalse($member->is_head);
-        $this->assertSame('son', $member->relationship);
+        $this->assertSame('SON', $member->relationship);
         $this->assertSame((int) $resident->id, (int) $household->fresh()->head_resident->id);
     }
 

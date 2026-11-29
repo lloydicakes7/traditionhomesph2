@@ -6,7 +6,9 @@ use App\Actions\Settings\Profile\ChangeAdminPassword;
 use App\Actions\Settings\Profile\RemoveAdminProfilePhoto;
 use App\Actions\Settings\Profile\UpdateAdminProfile;
 use App\Http\Livewire\AdminComponent;
+use App\Models\Admin;
 use App\Queries\Settings\ProfileSettingsQuery;
+use App\Rules\EmailAvailable;
 use App\Rules\PasswordPolicy;
 use Livewire\WithFileUploads;
 
@@ -61,7 +63,10 @@ class ProfileSettings extends AdminComponent
     {
         return [
             'name'          => ['required', 'string', 'max:255'],
-            'email'         => ['required', 'string', 'email', 'max:255', 'unique:admins,email,' . auth('web')->id()],
+            'email'         => [
+                'required', 'string', 'email', 'max:255',
+                new EmailAvailable(Admin::class, auth('web')->id()),
+            ],
             'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:1024'],
         ];
     }

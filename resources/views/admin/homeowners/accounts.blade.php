@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Homeowners')
+@section('title', 'Accounts')
 
 @section('page-content')
     <div>

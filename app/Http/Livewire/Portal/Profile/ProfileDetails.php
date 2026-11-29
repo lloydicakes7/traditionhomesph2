@@ -5,9 +5,10 @@ namespace App\Http\Livewire\Portal\Profile;
 use App\Http\Livewire\PortalComponent;
 use App\Http\Livewire\Concerns\ResolvesHomeownerAccount;
 use App\Rules\PasswordPolicy;
+use App\Models\User;
+use App\Rules\EmailAvailable;
 use App\Utility\StorageHelper;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Livewire\WithFileUploads;
 
 /**
@@ -73,7 +74,7 @@ class ProfileDetails extends PortalComponent
         return [
             'email'     => [
                 'required', 'string', 'email', 'max:255',
-                Rule::unique('users', 'email')->ignore($this->account()->id),
+                new EmailAvailable(User::class, $this->account()->id),
             ],
             'photo'     => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
         ];

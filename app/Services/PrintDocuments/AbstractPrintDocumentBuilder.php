@@ -6,6 +6,7 @@ namespace App\Services\PrintDocuments;
 
 use App\Enums\PrintDocument;
 use App\Models\Household\Household;
+use App\Models\Household\HouseholdMember;
 use App\Models\Property;
 use App\Models\Resident;
 use Carbon\Carbon;
@@ -210,7 +211,7 @@ abstract class AbstractPrintDocumentBuilder implements PrintDocumentBuilder
     {
         $relationship = trim((string) $relationship);
 
-        return $relationship === '' ? '' : ucfirst($relationship);
+        return $relationship === '' ? '' : HouseholdMember::labelFor($relationship);
     }
 
     /**

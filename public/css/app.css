@@ -52,6 +52,14 @@ label .thha-required {
     margin-left: 0.15rem;
 }
 
+/* ===== Notification bell ===== */
+
+/* The bell lists at most five lines, so its dropdown should never scroll. */
+.adminlte-dropdown-content {
+    max-height: none;
+    overflow-y: visible;
+}
+
 /* ===== Public navbar ===== */
 
 .thha-public-navbar .dropdown-menu {

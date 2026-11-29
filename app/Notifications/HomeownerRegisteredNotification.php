@@ -46,6 +46,6 @@ class HomeownerRegisteredNotification extends OfficerNotification
 
     protected function url($notifiable): ?string
     {
-        return route('homeowners.homeowners');
+        return route('homeowners.accounts');
     }
 }

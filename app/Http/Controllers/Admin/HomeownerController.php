@@ -11,13 +11,13 @@ use App\Models\User;
 class HomeownerController extends Controller
 {
     /**
-     * Display the homeowners management page.
+     * Display the accounts management page.
      */
-    public function homeowners()
+    public function accounts()
     {
         $this->authorize('viewAny', User::class);
 
-        return view('admin.homeowners.homeowners');
+        return view('admin.homeowners.accounts');
     }
 
     /**

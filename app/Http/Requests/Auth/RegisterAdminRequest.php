@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Rules\EmailAvailable;
 use App\Rules\PasswordPolicy;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,7 +23,7 @@ class RegisterAdminRequest extends FormRequest
     {
         return [
             'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'string', 'email', 'max:255', 'unique:admins'],
+            'email'    => ['required', 'string', 'email', 'max:255', new EmailAvailable],
             'password' => ['required', 'string', 'confirmed', new PasswordPolicy],
         ];
     }

@@ -342,7 +342,11 @@ class MembershipFormDocumentQuery
             }
 
             $seen[] = $member->id;
-            $rows[] = $this->memberRow($member, ucfirst(DocumentText::clean($record->relationship)));
+            $relationship = trim((string) $record->relationship);
+            $rows[] = $this->memberRow(
+                $member,
+                $relationship === '' ? '' : DocumentText::clean($record->relationship_label)
+            );
         }
 
         // A resident linked to the household only through their account still

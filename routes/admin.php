@@ -107,7 +107,9 @@ Route::middleware([
             ->name('residents.valid-id');
         Route::get('/profile-verifications', [HomeownerController::class, 'profileVerifications'])
             ->name('profile-verifications');
-        Route::get('/', [HomeownerController::class, 'homeowners'])->name('homeowners');
+        Route::get('/accounts', [HomeownerController::class, 'accounts'])->name('accounts');
+
+        Route::permanentRedirect('/', '/admin/homeowners/accounts');
     });
 
     // ---------------------------------------------------------------

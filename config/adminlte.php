@@ -383,8 +383,8 @@ return [
                     'model' => App\Models\Property::class,
                 ],
                 [
-                    'text' => 'Homeowners',
-                    'route' => 'homeowners.homeowners',
+                    'text' => 'Accounts',
+                    'route' => 'homeowners.accounts',
                     'can' => 'viewAny',
                     'model' => App\Models\User::class,
                 ],

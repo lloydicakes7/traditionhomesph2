@@ -25,8 +25,9 @@ class HomeownerListQuery
         return $this->filtered($search, $accountStatus)
             ->select('users.*')
             ->selectSub(function ($q) {
-                $q->from('household_members')
-                    ->whereColumn('household_members.resident_id', 'users.resident_id')
+                $q->from('household_members as members')
+                    ->join('household_members as own', 'own.household_id', '=', 'members.household_id')
+                    ->whereColumn('own.resident_id', 'users.resident_id')
                     ->selectRaw('COUNT(*)');
             }, 'member_count')
             ->selectSub(function ($q) {

@@ -17,7 +17,7 @@
                     <i class="fas fa-users"></i>
                 </div>
                 @can('viewAny', \App\Models\User::class)
-                    <a href="{{ route('homeowners.homeowners') }}" class="small-box-footer">
+                    <a href="{{ route('homeowners.accounts') }}" class="small-box-footer">
                         {{ __('More info') }} <i class="fas fa-arrow-circle-right"></i>
                     </a>
                 @endcan

@@ -57,7 +57,7 @@ class HomeownerDetailQuery
                     $householdData['members'][] = [
                         'id'           => $record->id,
                         'full_name'    => $record->resident?->full_name ?? 'No name on record',
-                        'relationship' => $record->relationship ? ucfirst($record->relationship) : 'Others',
+                        'relationship' => $record->relationship_label,
                         'age'          => $record->resident?->birth_date ? $record->resident->birth_date->age : null,
                     ];
                 }

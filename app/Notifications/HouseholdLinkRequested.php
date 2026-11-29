@@ -56,7 +56,9 @@ class HouseholdLinkRequested extends ThhaNotification
             return 'They asked to take over as the household head. Your household keeps its members and its unit.';
         }
 
-        return 'They requested to be recorded as ' . ($this->link->relationship ?: 'a member') . ' of your household.';
+        $relationship = $this->link->relationship ? $this->link->relationship_label : 'a member';
+
+        return 'They requested to be recorded as ' . $relationship . ' of your household.';
     }
 
     protected function url($notifiable): ?string

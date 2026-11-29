@@ -16,6 +16,7 @@ use App\Enums\PropertyType;
 use App\Http\Livewire\AdminModalComponent;
 use App\Http\Livewire\Concerns\ValidatesSectoralTags;
 use App\Http\Requests\Homeowners\ResidentRequest;
+use App\Rules\EmailAvailable;
 use App\Rules\HouseholdHeadAge;
 use App\Models\Admin;
 use App\Models\Household\Household;
@@ -146,7 +147,7 @@ class HomeownerFormModal extends AdminModalComponent
         $rules = [
             'form.email'             => [
                 'required', 'email', 'max:255',
-                'unique:users,email,' . ($this->editingUserId ?? 'NULL') . ',id',
+                new EmailAvailable($this->editingUserId ? User::class : null, $this->editingUserId),
             ],
             'form.is_active'         => ['boolean'],
             'profilePhoto'           => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],

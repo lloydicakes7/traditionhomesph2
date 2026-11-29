@@ -40,7 +40,7 @@ class HouseholdCsvTest extends TestCase
         $column = array_search('relationship', $header, true);
 
         $this->assertNotContains('relationship_other', $header);
-        $this->assertEqualsCanonicalizing(['mother', 'Uncle'], array_column(array_slice($rows, 1), $column));
+        $this->assertEqualsCanonicalizing(['MOTHER', 'UNCLE'], array_column(array_slice($rows, 1), $column));
     }
 
     public function test_an_import_reads_a_listed_relationship_and_the_members_own_words(): void
@@ -58,7 +58,7 @@ class HouseholdCsvTest extends TestCase
 
         $members = HouseholdMember::with('resident')->get()->keyBy('resident.first_name');
 
-        $this->assertSame('mother', $members['ANA']->relationship);
+        $this->assertSame('MOTHER', $members['ANA']->relationship);
         $this->assertSame('UNCLE', $members['LITO']->relationship);
 
         @unlink($sheet);

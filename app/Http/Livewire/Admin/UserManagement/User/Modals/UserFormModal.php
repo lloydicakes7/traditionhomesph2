@@ -8,6 +8,7 @@ use App\Http\Livewire\AdminModalComponent;
 use App\Models\Admin;
 use App\Queries\UserManagement\Users\UserDetailQuery;
 use App\Queries\UserManagement\Users\UserFormQuery;
+use App\Rules\EmailAvailable;
 
 /**
  * Create / Edit Admin — an officer's sign-in account and the role it holds.
@@ -74,15 +75,12 @@ class UserFormModal extends AdminModalComponent
 
     protected function rules(): array
     {
-        $email = 'unique:admins,email';
-
-        if ($this->isEditing && $this->editingAdminId) {
-            $email .= ',' . $this->editingAdminId;
-        }
-
         return [
             'form.name'    => ['required', 'string', 'max:255'],
-            'form.email'   => ['required', 'string', 'email', 'max:255', $email],
+            'form.email'   => [
+                'required', 'string', 'email', 'max:255',
+                new EmailAvailable($this->isEditing ? Admin::class : null, $this->editingAdminId),
+            ],
             'form.role_id' => ['required', 'exists:roles,id'],
         ];
     }
