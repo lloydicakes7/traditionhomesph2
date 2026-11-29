@@ -39,8 +39,6 @@ return [
         'contact'            => 'Contact and Submission',
         'household'          => 'Unit and Household',
         'valid_id'           => 'Valid ID',
-        'no_id'              => 'No ID is on file for this profile.',
-        'preview'            => 'Preview',
         'preview_id'         => 'Open the ID in a new tab',
         'preview_alt'        => 'The valid ID submitted for this profile',
         'note'               => 'What must be corrected',

@@ -25,7 +25,7 @@ class ProfileVerificationListQuery
                 'profile_submitted_at', 'profile_verified_at', 'created_at',
             ])
             ->with([
-                'resident:id,surname,first_name,middle_name,mobile_no,valid_id_path',
+                'resident:id,surname,first_name,middle_name,mobile_no',
                 'resident.household.property',
             ])
             ->whereIn('profile_status', [

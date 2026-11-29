@@ -622,6 +622,7 @@ class ProfileVerificationTest extends TestCase
     public function test_an_officer_verifies_the_profile_and_the_services_open(): void
     {
         $user = $this->submitted();
+        $idPath = $user->resident->valid_id_path;
 
         app(VerifyProfile::class)->handle($user, $this->officer());
 
@@ -629,6 +630,8 @@ class ProfileVerificationTest extends TestCase
 
         $this->assertSame(ProfileStatus::VERIFIED, $user->profile_status->value);
         $this->assertNotNull($user->profile_verified_at);
+        $this->assertNull($user->resident->valid_id_path);
+        Storage::disk('local')->assertMissing($idPath);
 
         $this->actingAs($user, 'homeowner')
             ->get('/portal')

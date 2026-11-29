@@ -10,6 +10,8 @@ use App\Models\User;
 use App\Notifications\ProfileVerifiedNotification;
 use App\Services\ActivityLogService;
 use App\Services\NotificationService;
+use App\Utility\StorageHelper;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -18,6 +20,10 @@ use Illuminate\Support\Facades\Log;
  * The office is accepting the person, the unit and the household together: the
  * address is checked here, so the account is released only once somebody has
  * looked at it.
+ *
+ * The submitted ID was only the proof that the person is who they say. It is
+ * removed from storage and from the resident the moment the profile is
+ * accepted, so the system keeps no copy of it.
  */
 class VerifyProfile
 {
@@ -40,12 +46,18 @@ class VerifyProfile
         $this->ensureTheHeadHasAnswered($account);
         $this->ensureTheHeadIsAnAdult($account);
 
-        $account->forceFill([
-            'profile_status'               => ProfileStatus::VERIFIED,
-            'profile_verified_at'          => now(),
-            'profile_verified_by_admin_id' => $by->id,
-            'profile_rejection_note'       => null,
-        ])->save();
+        $idPath = DB::transaction(function () use ($account, $by) {
+            $account->forceFill([
+                'profile_status'               => ProfileStatus::VERIFIED,
+                'profile_verified_at'          => now(),
+                'profile_verified_by_admin_id' => $by->id,
+                'profile_rejection_note'       => null,
+            ])->save();
+
+            return $this->discardId($account);
+        });
+
+        StorageHelper::deletePrivate($idPath);
 
         $this->activity->log(
             $by,
@@ -61,6 +73,24 @@ class VerifyProfile
     }
 
     // ===== Helpers =====
+
+    /**
+     * Forget the submitted ID, returning the file it no longer points at.
+     */
+    private function discardId(User $account): ?string
+    {
+        $resident = $account->resident;
+
+        if ($resident === null || ! $resident->valid_id_path) {
+            return null;
+        }
+
+        $path = $resident->valid_id_path;
+
+        $resident->forceFill(['valid_id_path' => null])->save();
+
+        return $path;
+    }
 
     private function ensureTheHeadHasAnswered(User $account): void
     {
